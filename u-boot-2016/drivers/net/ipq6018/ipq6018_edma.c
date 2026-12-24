@@ -569,6 +569,10 @@ static int ipq6018_eth_snd(struct eth_device *dev, void *packet, int length)
 	return EDMA_TX_OK;
 }
 
+#ifdef CONFIG_TARGET_IPQ6018_JDCLOUD_RE_CS_07
+#include "er1_lan.h"
+#endif
+
 static int ipq6018_eth_recv(struct eth_device *dev)
 {
 	struct ipq6018_eth_dev *priv = dev->priv;
@@ -580,6 +584,10 @@ static int ipq6018_eth_recv(struct eth_device *dev)
 	volatile u32 reg_data;
 	u32 rxdesc_intr_status = 0, txcmpl_intr_status = 0, rxfill_intr_status = 0;
 	int i;
+
+#ifdef CONFIG_TARGET_IPQ6018_JDCLOUD_RE_CS_07
+	er1_poll();
+#endif
 
 	/*
 	 * Read RxDesc intr status
@@ -962,6 +970,14 @@ static int ipq6018_eth_init(struct eth_device *eth_dev, bd_t *this)
 		 sfp_port = fdtdec_get_uint(gd->fdt_blob, node, "sfp_port", -1);
 
 	phy_node = fdt_path_offset(gd->fdt_blob, "/ess-switch/port_phyinfo");
+
+#ifdef CONFIG_TARGET_IPQ6018_JDCLOUD_RE_CS_07
+	/* The image also bundles two other boards. Only ER1 opts in. */
+	er1_enabled = node >= 0 &&
+		fdtdec_get_bool(gd->fdt_blob, node, "ubootkit,er1-lan-only");
+	if (er1_enabled)
+		return er1_start();
+#endif
 
 	active_port = getenv("active_port");
 	if (active_port != NULL) {

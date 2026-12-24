@@ -79,6 +79,7 @@
 	};
 
 	ess-switch {
+		ubootkit,er1-lan-only;
 		switch_mac_mode = <PORT_WRAPPER_PSGMII>;
 		switch_mac_mode1 = <UNUSED>;
 		malibu_gpio = <75>;
@@ -100,6 +101,11 @@
 			port@3 {
 				phy_address = <27>;
 				phy_type = <MALIBU_PHY_TYPE>;
+			};
+			/* No fifth jack. Never probe an implicit zero address. */
+			port@4 {
+				phy_address = <28>;
+				phy_type = <UNUSED_PHY_TYPE>;
 			};
 		};
 	};
