@@ -1,3 +1,15 @@
+# uBootKit · 京东云太乙 ER1 三个 LAN 口恢复版
+
+这个分支修复了在一台 **JDCloud ER1（RE-CS-07）** 上按住 Reset 开机后蓝灯常亮、电脑已建立千兆连接却打不开恢复页的问题。LAN1、LAN2、LAN3 分别接线冷启动，均能访问恢复页。
+
+**[下载 3011049-er1lan1 预发布版](https://github.com/MechanE/uboot-qsdk12.5-build/releases/tag/3011049-er1lan1)** · [复现、实测与构建说明](docs/er1-lan.md) · [原作者项目](https://github.com/chenxin527/uboot-qsdk12.5-build)
+
+- 只适用于太乙 ER1，机器编号 `0x08030203`。此版本为社区修改版，未获原作者验证。下文的多机型列表和通用功能介绍来自上游。
+- 修改版在引导阶段忽略 `active_port` 的单口限制，不改写环境变量。只启用三个 LAN 口，WAN 不参与引导网络。该策略也影响 U-Boot 的其他网络操作。
+- 本次使用一根网线直连和电脑固定 IPv4 测试。没有测试自动获取 IP、多线并接、WAN 单独接入或备用引导接管。升级引导程序可能导致无法启动，使用前请确认有独立恢复手段。
+
+---
+
 
 
 # uBootKit - Qualcomm IPQ Platform U-Boot
